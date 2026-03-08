@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Portal de Estudos - Rumo ao Diploma!</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #58a6ff;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            background: #161b22;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 0 20px #58a6ff;
+            border: 3px dashed #d29922;
+            max-width: 80%;
+            animation: flutuar 3s ease-in-out infinite;
+        }
+        @keyframes flutuar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        h1 { color: #f0883e; text-shadow: 2px 2px #000; }
+        .btn-estudar {
+            background: linear-gradient(45deg, #238636, #2ea043);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            border-radius: 15px;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px #175e24;
+            transition: 0.2s;
+        }
+        .btn-estudar:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px #175e24;
+        }
+        .icones { font-size: 40px; margin: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="icones">📚 💻 🚀</div>
+        <h1>Estúdio da Vitória!</h1>
+        <p>Eu e meu tio vamos arrasar no Encceja!</p>
+        <button class="btn-estudar" onclick="festa()">CONCLUÍ O DESAFIO DO DIA!</button>
+    </div>
+
+    <script>
+        function festa() {
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+              if (timeLeft <= 0) return clearInterval(interval);
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
+
